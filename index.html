@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TempConvert - A premium, modern, and responsive glassmorphism temperature converter mobile application.">
+    <title>TempConvert - Premium Temperature Converter</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <main class="app-container" id="app-main-view">
+        
+        <!-- App Header Section -->
+        <header class="app-header" id="header-section">
+            <div class="illustration-container">
+                <img src="assets/thermometer.png" alt="Thermometer Illustration" class="floating-thermometer" id="hero-thermometer-img">
+            </div>
+            <h1 class="app-title">TempConvert</h1>
+            <p class="app-subtitle">Convert temperatures instantly</p>
+        </header>
+
+        <!-- Input Glassmorphic Card -->
+        <section class="glass-card main-card" id="input-card-group">
+            <!-- Temperature Input -->
+            <div class="input-group">
+                <label for="temp-input" class="field-label">Enter Temperature</label>
+                <div class="input-wrapper" id="temp-input-wrapper">
+                    <input type="text" id="temp-input" placeholder="e.g., 32" inputmode="decimal" autocomplete="off" aria-invalid="false">
+                    <span class="input-glow-effect"></span>
+                </div>
+                <div class="validation-message-area" id="validation-error-msg" aria-live="polite">
+                    <!-- Validated via JS -->
+                </div>
+            </div>
+
+            <!-- Unit Selection -->
+            <div class="input-group">
+                <label class="field-label">Select Unit</label>
+                <div class="segmented-control" role="radiogroup" aria-label="Temperature source unit">
+                    <button class="segment-btn active" role="radio" aria-checked="true" data-unit="C" id="unit-opt-c">
+                        <span>Celsius</span>
+                        <span class="unit-symbol">°C</span>
+                    </button>
+                    <button class="segment-btn" role="radio" aria-checked="false" data-unit="F" id="unit-opt-f">
+                        <span>Fahrenheit</span>
+                        <span class="unit-symbol">°F</span>
+                    </button>
+                    <button class="segment-btn" role="radio" aria-checked="false" data-unit="K" id="unit-opt-k">
+                        <span>Kelvin</span>
+                        <span class="unit-symbol">K</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Convert Button -->
+            <button class="btn-convert" id="btn-convert-action" aria-label="Perform temperature conversion">
+                <span class="btn-ripple"></span>
+                <div class="btn-content">
+                    <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                    </svg>
+                    <span class="btn-text">Convert</span>
+                </div>
+            </button>
+        </section>
+
+        <!-- Result Section (Glassmorphism card) -->
+        <section class="glass-card result-card hidden" id="result-card-display">
+            <div class="result-header">
+                <div class="result-icon-wrapper" id="result-dynamic-icon">
+                    <!-- Dynamic icon injected by JS -->
+                </div>
+                <span class="result-badge" id="result-success-badge">Converted</span>
+            </div>
+            
+            <div class="result-values-grid">
+                <div class="result-value-row main-result">
+                    <h2 class="result-value-large" id="primary-result-val">90.0°F</h2>
+                    <span class="result-label" id="primary-result-lbl">Fahrenheit</span>
+                </div>
+                <div class="result-divider"></div>
+                <div class="secondary-results-container" id="secondary-results-list">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversion History and Reset -->
+        <section class="glass-card history-card" id="history-card-group">
+            <div class="history-header">
+                <h3 class="history-title">Conversion History</h3>
+                <button class="btn-clear" id="btn-clear-history" aria-label="Clear conversion history">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/>
+                    </svg>
+                    <span>Clear</span>
+                </button>
+            </div>
+            <div class="history-list" id="history-items-container">
+                <div class="history-empty-state" id="history-empty">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8v4l3 3M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/>
+                    </svg>
+                    <p>No conversions yet. Make one above!</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
